@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merry Christmas</title>
+<meta name="description" content="แตะกล่องของขวัญเพื่อเปิด 🎁">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merry Christmas">
+<meta property="og:description" content="แตะกล่องของขวัญเพื่อเปิด 🎁">
+<meta property="og:image" content="https://juppajupjoy.github.io/merry-christmas/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ต้นคริสต์มาสกับกล่องของขวัญ 3 กล่อง">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://juppajupjoy.github.io/merry-christmas/preview.jpg">
 <meta name="claude:search" content="An animated Christmas card for a phone: a lush Christmas tree drawn from a repeating word assembles itself from falling letters under an aurora sky with a moon, shooting stars and snowy hills. Glossy baubles, candy canes, chasing string lights, gold tinsel and snow-tipped branches, topped with a radiant gold star with light rays. Three shiny patterned gift boxes with big bows pop open with confetti: a polaroid photo with a handwritten note, a cute Christmas jukebox where you drop a coin to spin a record, and a wish coupon. A music-box carol plays. Like an ASCII art greeting card or interactive e-card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,7 +228,7 @@ button{cursor:pointer}
 <div class="veil" id="veil">
   <section class="card pc" id="c0" role="dialog" aria-modal="true" aria-label="รูปโพลารอยด์" hidden>
     <figure class="pol" id="pol">
-      <div class="pol-img"><img src="photo.jpg" alt="รูปช่อดอกบัวสีขาว"></div>
+      <div class="pol-img"><img id="polImg" data-src="photo.jpg" alt="รูปช่อดอกบัวสีขาว"></div>
       <figcaption>ดีใจที่ได้เจอทีมในปีนี้นะคะ</figcaption>
     </figure>
     <div class="row"><button class="close" data-close>ปิด</button></div>
@@ -1096,6 +1106,7 @@ button{cursor:pointer}
     markOpened(i);
     state.modal = i;
     [0, 1, 2].forEach(n => { $('c' + n).hidden = n !== i; });
+    if (i === 0) loadPhoto();
     if (i === 0) { const pol = $('pol'); pol.classList.remove('dev'); void pol.offsetWidth; pol.classList.add('dev'); }
     if (i === 2) renderWish();
     if (i === 1 && mus) { stopMusic(); musHeld = true; showMusic(); }
@@ -1105,6 +1116,8 @@ button{cursor:pointer}
     chime(0.5 + i * 0.2);
     setTimeout(() => { const f = $('c' + i).querySelector(i === 2 && !state.coupon ? 'textarea' : i === 1 ? '.coin' : '.close'); f && f.focus({preventScroll: true}); }, 60);
   }
+  // รูปโหลดด้วยสคริปต์ ไม่ใส่ไว้ใน HTML ตรงๆ เวลาแชร์ลิงก์จะได้ไม่เอารูปนี้ไปโชว์
+  function loadPhoto() { const im = $('polImg'); if (!im.getAttribute('src')) im.src = im.dataset.src; }
   function closeCard() {
     if (state.modal < 0) return;
     veil.classList.remove('on');
@@ -1518,6 +1531,7 @@ button{cursor:pointer}
     layout();
     requestAnimationFrame(frame);
     requestAnimationFrame(() => stage.classList.add('lit'));
+    setTimeout(loadPhoto, 2500);
     if (d && d.modal >= 0 && d.modal <= 2) openCard(d.modal);
   };
   window.claude?.hot?.snapshot?.(() => state);
