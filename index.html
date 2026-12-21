@@ -1271,9 +1271,9 @@ button{cursor:pointer}
   // pv = เพลงตัวอย่าง 30 วิจาก Apple Music (ไม่มีโฆษณา) ถ้าไม่มี pv จะเล่นจาก YouTube แทน
   const SONGS = [
     {yt: 'r_nbv4_t8yQ', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/12/82/4b/12824bb3-0045-356d-98cc-0d516ecd6121/mzaf_4685624648406533826.plus.aac.p.m4a'},
-    {yt: 'a7demM__LTE', pv: ''},
-    {yt: 'R2nd53ctUQI', pv: ''},
-    {yt: 'zNhtz0Lygik', pv: ''}];
+    {yt: 'a7demM__LTE', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a5/60/b8/a560b888-55dd-488f-9c0d-d94f6ef41b80/mzaf_4938048201772081180.plus.aac.p.m4a'},
+    {yt: 'R2nd53ctUQI', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/79/f5/23/79f52392-1993-7f7e-7d9f-0607da844e79/mzaf_13812609303809999899.plus.aac.p.m4a'},
+    {yt: 'zNhtz0Lygik', pv: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/52/e4/4f/52e44f76-2397-114f-e749-ea7b9cd18a3c/mzaf_7907771188147988307.plus.aac.p.m4a'}];
   const pvBad = new Set();
   const useYT = k => !SONGS[k].pv || pvBad.has(k);
   const needYT = () => SONGS.some((_, n) => useYT(n));
