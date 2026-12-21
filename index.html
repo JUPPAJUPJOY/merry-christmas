@@ -127,7 +127,12 @@ button{cursor:pointer}
 .juke.playing .mq-idle{opacity:0}
 .juke.playing .mq-run{opacity:1;animation:mq 11s linear infinite}
 @keyframes mq{from{transform:translateX(186px)}to{transform:translateX(var(--mqw,-280px))}}
-.juke.playing .sel{animation:selb .9s steps(1,end) infinite}
+.jk .sl rect{fill:#fff;stroke:#e6deee;transition:fill .06s,stroke .06s}
+.jk .sl .sk{fill:#c8243b}
+.jk .sl .sn{fill:#8d86a0}
+.jk .sl.on rect{fill:#ffd6e6;stroke:#ee7caa}
+.jk .sl.on .sn{fill:#2b2540}
+.juke.playing .sl.on{animation:selb .9s steps(1,end) infinite}
 @keyframes selb{50%{opacity:.45}}
 .jk .slothint{animation:sh 1.4s ease-in-out infinite}
 @keyframes sh{0%,100%{opacity:0}50%{opacity:.95}}
@@ -161,7 +166,7 @@ button{cursor:pointer}
 .juke{transition:width .6s cubic-bezier(.3,1.2,.5,1)}
 .jb.vid .juke{width:min(100%,300px,calc((100vh - 380px)*.84))}
 @supports (height:100svh){.jb.vid .juke{width:min(100%,300px,calc((100svh - 380px)*.84))}}
-.juke.playing.hold .jk,.juke.playing.hold .rec,.juke.playing.hold .grill,.juke.playing.hold .bl,.juke.playing.hold .mq-run{animation-play-state:paused}
+.juke.playing.hold .sl.on,.juke.playing.hold .jk,.juke.playing.hold .rec,.juke.playing.hold .grill,.juke.playing.hold .bl,.juke.playing.hold .mq-run{animation-play-state:paused}
 .juke.hold .nt{animation:none}
 .juke.hold .arm{transform:rotate(14deg)}
 .ytbox{display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .6s cubic-bezier(.3,1.2,.5,1),margin-top .6s}
@@ -214,9 +219,9 @@ button{cursor:pointer}
     <div class="row"><button class="close" data-close>ปิด</button></div>
   </section>
 
-  <section class="card jb" id="c1" role="dialog" aria-modal="true" aria-label="ตู้เพลง เพลง Transform" hidden>
+  <section class="card jb" id="c1" role="dialog" aria-modal="true" aria-label="ตู้เพลง หยอดเหรียญสุ่มเพลง" hidden>
     <div class="juke" id="juke">
-      <svg class="jk" id="jk" viewBox="0 -20 240 358" role="img" aria-label="ตู้เพลงคริสต์มาส มีแผ่นเสียงเพลง Transform ของ Daniel Caesar feat. Charlotte Day Wilson">
+      <svg class="jk" id="jk" viewBox="0 -20 240 358" role="img" aria-label="ตู้เพลงคริสต์มาส มีเพลงลับ 4 เพลง หยอดเหรียญแล้วสุ่มเพลงให้ฟัง">
         <defs>
           <linearGradient id="jkRim" x1="0" x2="1"><stop offset="0" stop-color="#6fd08c"/><stop offset=".45" stop-color="#3fae6a"/><stop offset="1" stop-color="#1d6844"/></linearGradient>
           <linearGradient id="jkBody" x1="0" x2="1"><stop offset="0" stop-color="#f25a6e"/><stop offset=".5" stop-color="#d42c43"/><stop offset="1" stop-color="#93182b"/></linearGradient>
@@ -259,14 +264,14 @@ button{cursor:pointer}
         <rect x="55" y="189" width="130" height="20" rx="10" fill="#231a33"/>
         <g clip-path="url(#jkMq)" font-family="Itim, cursive" font-size="12">
           <text class="mq-idle" x="120" y="203" text-anchor="middle" fill="#ffe98f">หยอดเหรียญก่อนน้า ♪</text>
-          <text class="mq-run" id="mqRun" x="0" y="203" fill="#ff9ecb">♪ Now playing · Transform · Daniel Caesar ♪</text>
+          <text class="mq-run" id="mqRun" x="0" y="203" fill="#ff9ecb">♪ Now playing · เพลงลับสำหรับทีม ♪</text>
         </g>
         <rect x="30" y="220" width="160" height="56" rx="8" fill="#fbf3e4" stroke="url(#jkGold)" stroke-width="3"/>
         <g font-family="Itim, cursive" font-size="10">
-          <g class="sel"><rect x="36" y="226" width="72" height="20" rx="4" fill="#ffd6e6" stroke="#ee7caa"/><text x="41" y="240" fill="#c8243b">A1</text><text x="56" y="240" fill="#2b2540">Transform</text></g>
-          <rect x="112" y="226" width="72" height="20" rx="4" fill="#fff" stroke="#e6deee"/><text x="117" y="240" fill="#c8243b">A2</text><text x="132" y="240" fill="#6d6680">ทีมเท่านั้น</text>
-          <rect x="36" y="250" width="72" height="20" rx="4" fill="#fff" stroke="#e6deee"/><text x="41" y="264" fill="#c8243b">B1</text><text x="56" y="264" fill="#6d6680">หมดแล้วจ้า</text>
-          <rect x="112" y="250" width="72" height="20" rx="4" fill="#fff" stroke="#e6deee"/><text x="117" y="264" fill="#c8243b">B2</text><text x="132" y="264" fill="#6d6680">ทีมเท่านั้น</text>
+          <g class="sl"><rect x="36" y="226" width="72" height="20" rx="4"/><text class="sk" x="41" y="240">A1</text><text class="sn" x="56" y="240">เพลงลับ ?</text></g>
+          <g class="sl"><rect x="112" y="226" width="72" height="20" rx="4"/><text class="sk" x="117" y="240">A2</text><text class="sn" x="132" y="240">เพลงลับ ?</text></g>
+          <g class="sl"><rect x="36" y="250" width="72" height="20" rx="4"/><text class="sk" x="41" y="264">B1</text><text class="sn" x="56" y="264">เพลงลับ ?</text></g>
+          <g class="sl"><rect x="112" y="250" width="72" height="20" rx="4"/><text class="sk" x="117" y="264">B2</text><text class="sn" x="132" y="264">เพลงลับ ?</text></g>
         </g>
         <rect x="196" y="222" width="16" height="52" rx="6" fill="url(#jkGold)"/>
         <rect class="slothint" x="199.5" y="228" width="9" height="40" rx="4.5" fill="none" stroke="#fff3d6" stroke-width="1.6"/>
@@ -284,7 +289,7 @@ button{cursor:pointer}
       </svg>
       <span class="nt">♪</span><span class="nt">♫</span><span class="nt">♪</span><span class="nt">♫</span>
       <span class="arr" aria-hidden="true">◀</span>
-      <button class="coin" id="coin" aria-label="หยอดเหรียญ เปิดเพลง Transform"><span class="face" aria-hidden="true">team</span></button>
+      <button class="coin" id="coin" aria-label="หยอดเหรียญ สุ่มเพลง"><span class="face" aria-hidden="true">team</span></button>
     </div>
     <div class="ytbox" id="ytbox"><div class="ytclip"><div class="ytscr" id="ytscr"><div id="ytp"></div><p class="ythint" id="ythint" hidden>แตะ ▶ ที่จอเพื่อเล่นเพลงน้า</p></div></div></div>
     <div class="row"><a class="go" id="yt" href="https://www.youtube.com/watch?v=r_nbv4_t8yQ" target="_blank" rel="noopener" hidden>ฟังใน YouTube</a><button class="close" data-close>ปิด</button></div>
@@ -1087,7 +1092,7 @@ button{cursor:pointer}
     if (i === 0) { const pol = $('pol'); pol.classList.remove('dev'); void pol.offsetWidth; pol.classList.add('dev'); }
     if (i === 2) renderWish();
     if (i === 1 && mus) { stopMusic(); musHeld = true; showMusic(); }
-    if (i === 1) { resetJuke(); $('c1').classList.remove('vid'); $('yt').hidden = !(state.tape && ytMode === 'fail'); $('yt').classList.remove('yt-in'); }
+    if (i === 1) { resetJuke(); $('c1').classList.remove('vid'); $('yt').hidden = true; $('yt').classList.remove('yt-in'); }
     veil.classList.add('on');
     if (i === 1) makePlayer();
     chime(0.5 + i * 0.2);
@@ -1210,33 +1215,83 @@ button{cursor:pointer}
   function insertCoin() {
     if (inserting || juke.classList.contains('playing')) return;
     inserting = true;
+    const hadFocus = document.activeElement === coin;
     const r = coin.getBoundingClientRect(), s = slotC(), [ox, oy] = coinOff();
     coin.classList.remove('drag'); coin.classList.add('in');
     coin.style.translate = `${ox + s.x - (r.left + r.width / 2)}px ${oy + s.y - (r.top + r.height / 2)}px`;
     clink();
-    if (ytMode !== 'fail') ytPlay();
-    setTimeout(() => { if (state.modal !== 1 || !inserting) return; coin.classList.add('gone'); startJuke(); }, reduce ? 0 : 520);
+    const k = takePick();
+    if (ytMode !== 'fail' && !bad.has(k)) ytPlay(k);
+    setTimeout(() => { if (state.modal !== 1 || !inserting) return; coin.classList.add('gone'); }, reduce ? 0 : 520);
+    spinSlots(k, () => { if (state.modal !== 1 || !inserting) return; coin.classList.add('gone'); startJuke(false, hadFocus); });
   }
-  function startJuke(quiet) {
-    const hadFocus = document.activeElement === coin;
+  function startJuke(quiet, hadFocus) {
     juke.classList.add('playing'); juke.classList.remove('hold');
+    lightSlot(cur);
+    $('mqRun').textContent = `♪ Now playing · ช่อง ${SLOT_NAMES[cur] || '?'} · เพลงลับสำหรับทีม ♪`;
+    $('yt').href = 'https://www.youtube.com/watch?v=' + SONGS[Math.max(0, cur)];
     try { $('mqRun').style.setProperty('--mqw', `${-Math.ceil($('mqRun').getComputedTextLength()) - 8}px`); } catch (e) {}
     if (!quiet) { clunk(); if (!ytOn) crackle(true); }
     if (!state.tape) { state.tape = true; store.set('xm-tape', true); }
-    if (ytMode === 'fail') { showYtLink(); if (hadFocus) $('yt').focus({preventScroll: true}); return; }
+    if (ytMode === 'fail' || bad.has(cur)) { $('c1').classList.remove('vid'); showYtLink(); if (hadFocus) $('yt').focus({preventScroll: true}); return; }
+    if (!$('yt').hidden) $('yt').hidden = true;
     $('c1').classList.add('vid');
     askLater();
     if (hadFocus) $('c1').querySelector('.close').focus({preventScroll: true});
   }
   function resetJuke() {
     juke.classList.remove('playing', 'hold'); crackle(false);
+    clearTimeout(rouT); lightSlot(-1);
     inserting = false; drag = null;
     coin.className = 'coin'; coin.style.translate = '';
   }
 
   // ---------- เพลงจริงจาก YouTube ในตู้เพลง (ถ้าเปิดไม่ได้ จะมีปุ่ม "ฟังใน YouTube" แทน) ----------
-  const YT_ID = 'r_nbv4_t8yQ';
-  let ytMode = 'try', ytApi = null, ytp = null, ytReady = false, wantPlay = false, ytOn = false, askT = 0;
+  // เพลงลับ 4 เพลง สุ่มแบบไม่ซ้ำ: หยอดครบ 4 ครั้งได้ฟังครบทุกเพลง
+  const SONGS = ['r_nbv4_t8yQ', 'a7demM__LTE', 'R2nd53ctUQI', 'zNhtz0Lygik'];
+  const SLOT_NAMES = ['A1', 'A2', 'B1', 'B2'], ORDER = [0, 1, 3, 2];
+  const slotEls = [...document.querySelectorAll('#jk .sl')];
+  let bag = [], lastSong = -1, cur = -1, rouT = 0;
+  const bad = new Set();
+  function takePick() {
+    if (!bag.length) {
+      bag = SONGS.map((_, n) => n);
+      for (let n = bag.length - 1; n > 0; n--) { const j = Math.floor(Math.random() * (n + 1)); [bag[n], bag[j]] = [bag[j], bag[n]]; }
+      if (bag[0] === lastSong) bag.push(bag.shift());
+    }
+    cur = lastSong = bag.shift();
+    store.set('xm-bag', {bag, last: lastSong});
+    return cur;
+  }
+  function peekPick() { return bag.length ? bag[0] : (lastSong === 0 ? 1 : 0); }
+  function lightSlot(k) { slotEls.forEach((g, n) => g.classList.toggle('on', n === k)); }
+  function tick(hi) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume();
+      const now = actx.currentTime, o = actx.createOscillator(), gn = actx.createGain();
+      o.type = 'triangle'; o.frequency.value = hi ? 1568 : 1175;
+      gn.gain.setValueAtTime(0.0001, now); gn.gain.exponentialRampToValueAtTime(hi ? .12 : .06, now + .004);
+      gn.gain.exponentialRampToValueAtTime(0.0001, now + (hi ? .5 : .06));
+      o.connect(gn).connect(actx.destination); o.start(now); o.stop(now + .55);
+    } catch (e) {}
+  }
+  // ไฟวิ่งวนช่อง A1 → A2 → B2 → B1 ช้าลงเรื่อยๆ แล้วหยุดที่เพลงที่สุ่มได้
+  function spinSlots(k, done) {
+    clearTimeout(rouT);
+    if (reduce) { lightSlot(k); done(); return; }
+    const D = [0, 55, 60, 70, 80, 95, 115, 140, 170, 210, 250];
+    let pos = ((ORDER.indexOf(k) - (D.length - 1)) % 4 + 4) % 4, i = 0;
+    const step = () => {
+      lightSlot(ORDER[pos]);
+      const last = i === D.length - 1;
+      tick(last);
+      if (last) { rouT = setTimeout(done, 280); return; }
+      i++; pos = (pos + 1) % 4;
+      rouT = setTimeout(step, D[i]);
+    };
+    step();
+  }
+  let ytMode = 'try', ytApi = null, ytp = null, ytReady = false, wantPlay = false, ytOn = false, askT = 0, want = -1, ytCur = '';
   function loadYT() {
     if (ytApi) return ytApi;
     ytApi = new Promise((res, rej) => {
@@ -1257,23 +1312,36 @@ button{cursor:pointer}
     loadYT().then(YT => {
       if (ytp || ytMode === 'fail') return;
       const vars = {playsinline: 1, rel: 0};
+      ytCur = SONGS[want >= 0 ? want : peekPick()];
       if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
       try {
         ytp = new YT.Player('ytp', {
-          videoId: YT_ID, width: '100%', height: '100%', playerVars: vars,
+          videoId: ytCur, width: '100%', height: '100%', playerVars: vars,
           events: {
-            onReady: () => { ytReady = true; if (wantPlay && state.modal === 1) { ytPlay(); askLater(); } },
+            onReady: () => { ytReady = true; if (wantPlay && state.modal === 1) { ytPlay(want); askLater(); } },
             onStateChange: e => ytState(e.data),
-            onError: () => ytFail()
+            onError: () => songFail()
           }
         });
       } catch (e) { ytFail(); }
     }, () => {});
   }
-  function ytPlay() {
-    wantPlay = true;
-    if (!ytp || !ytReady) return;
-    try { if (ytp.getCurrentTime() > 1) ytp.seekTo(0, true); ytp.playVideo(); } catch (e) {}
+  function ytPlay(k) {
+    wantPlay = true; want = k;
+    if (!ytp || !ytReady || k < 0) return;
+    try {
+      if (ytCur === SONGS[k]) { if (ytp.getCurrentTime() > 1) ytp.seekTo(0, true); ytp.playVideo(); }
+      else { ytCur = SONGS[k]; ytp.loadVideoById(ytCur); }
+    } catch (e) {}
+  }
+  // เพลงไหนเจ้าของไม่ให้เล่นบนเว็บอื่น เพลงนั้นจะขึ้นปุ่ม "ฟังใน YouTube" แทน
+  function songFail() {
+    const k = SONGS.indexOf(ytCur);
+    if (k >= 0) bad.add(k);
+    if (k !== cur) return;
+    wantPlay = false; ytOn = false; clearTimeout(askT); askOff();
+    $('c1').classList.remove('vid');
+    if (state.modal === 1 && juke.classList.contains('playing')) showYtLink();
   }
   function ytStop() {
     wantPlay = false; ytOn = false; clearTimeout(askT); askOff();
@@ -1293,6 +1361,7 @@ button{cursor:pointer}
   function ytState(s) {
     ytOn = s === 1;
     if (state.modal !== 1 || ytMode === 'fail') { if (s === 1) try { ytp.pauseVideo(); } catch (e) {} return; }
+    if (s === 1) { const k = SONGS.indexOf(ytCur); if (k >= 0) cur = k; }
     if (s === 1) {
       wantPlay = true; clearTimeout(askT); askOff(); crackle(false); juke.classList.remove('hold');
       if (!juke.classList.contains('playing') && !inserting) { inserting = true; coin.className = 'coin gone'; startJuke(true); }
@@ -1338,6 +1407,11 @@ button{cursor:pointer}
     state.opened = store.get('xm-opened', []);
     state.music = store.get('xm-music', null);
     state.tape = store.get('xm-tape', false) === true;
+    const sb = store.get('xm-bag', null);
+    if (sb && Array.isArray(sb.bag)) {
+      bag = [...new Set(sb.bag)].filter(n => Number.isInteger(n) && n >= 0 && n < SONGS.length);
+      lastSong = Number.isInteger(sb.last) ? sb.last : -1;
+    }
     if (wish) { state.wish = String(wish.wish || ''); state.coupon = !!wish.coupon; }
     if (d && typeof d === 'object') {
       if (Array.isArray(d.opened)) state.opened = d.opened;
