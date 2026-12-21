@@ -127,11 +127,13 @@ button{cursor:pointer}
 .juke.playing .mq-idle{opacity:0}
 .juke.playing .mq-run{opacity:1;animation:mq 11s linear infinite}
 @keyframes mq{from{transform:translateX(186px)}to{transform:translateX(var(--mqw,-280px))}}
-.jk .sl rect{fill:#fff;stroke:#e6deee;transition:fill .06s,stroke .06s}
+.jk .sl>rect{fill:#fff;stroke:#e6deee;transition:fill .06s,stroke .06s}
 .jk .sl .sk{fill:#c8243b}
-.jk .sl .sn{fill:#8d86a0}
-.jk .sl.on rect{fill:#ffd6e6;stroke:#ee7caa}
-.jk .sl.on .sn{fill:#2b2540}
+.jk .sl.on>rect{fill:#ffd6e6;stroke:#ee7caa}
+.jk .sl .ic{transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.jk .sl.on .ic{transform:scale(1.18)}
+.juke.playing .sl.on .ic{animation:icb .45s ease-in-out infinite alternate}
+@keyframes icb{from{transform:scale(1.1)}to{transform:translateY(-1.5px) scale(1.28)}}
 .juke.playing .sl.on{animation:selb .9s steps(1,end) infinite}
 @keyframes selb{50%{opacity:.45}}
 .jk .slothint{animation:sh 1.4s ease-in-out infinite}
@@ -166,7 +168,7 @@ button{cursor:pointer}
 .juke{transition:width .6s cubic-bezier(.3,1.2,.5,1)}
 .jb.vid .juke{width:min(100%,300px,calc((100vh - 380px)*.84))}
 @supports (height:100svh){.jb.vid .juke{width:min(100%,300px,calc((100svh - 380px)*.84))}}
-.juke.playing.hold .sl.on,.juke.playing.hold .jk,.juke.playing.hold .rec,.juke.playing.hold .grill,.juke.playing.hold .bl,.juke.playing.hold .mq-run{animation-play-state:paused}
+.juke.playing.hold .sl.on,.juke.playing.hold .sl.on .ic,.juke.playing.hold .jk,.juke.playing.hold .rec,.juke.playing.hold .grill,.juke.playing.hold .bl,.juke.playing.hold .mq-run{animation-play-state:paused}
 .juke.hold .nt{animation:none}
 .juke.hold .arm{transform:rotate(14deg)}
 .ytbox{display:grid;grid-template-rows:0fr;margin-top:0;transition:grid-template-rows .6s cubic-bezier(.3,1.2,.5,1),margin-top .6s}
@@ -221,7 +223,7 @@ button{cursor:pointer}
 
   <section class="card jb" id="c1" role="dialog" aria-modal="true" aria-label="ตู้เพลง หยอดเหรียญสุ่มเพลง" hidden>
     <div class="juke" id="juke">
-      <svg class="jk" id="jk" viewBox="0 -20 240 358" role="img" aria-label="ตู้เพลงคริสต์มาส มีเพลงลับ 4 เพลง หยอดเหรียญแล้วสุ่มเพลงให้ฟัง">
+      <svg class="jk" id="jk" viewBox="0 -20 240 358" role="img" aria-label="ตู้เพลงคริสต์มาส มี 4 เพลง หยอดเหรียญแล้วสุ่มเพลงให้ฟัง">
         <defs>
           <linearGradient id="jkRim" x1="0" x2="1"><stop offset="0" stop-color="#6fd08c"/><stop offset=".45" stop-color="#3fae6a"/><stop offset="1" stop-color="#1d6844"/></linearGradient>
           <linearGradient id="jkBody" x1="0" x2="1"><stop offset="0" stop-color="#f25a6e"/><stop offset=".5" stop-color="#d42c43"/><stop offset="1" stop-color="#93182b"/></linearGradient>
@@ -264,14 +266,14 @@ button{cursor:pointer}
         <rect x="55" y="189" width="130" height="20" rx="10" fill="#231a33"/>
         <g clip-path="url(#jkMq)" font-family="Itim, cursive" font-size="12">
           <text class="mq-idle" x="120" y="203" text-anchor="middle" fill="#ffe98f">หยอดเหรียญก่อนน้า ♪</text>
-          <text class="mq-run" id="mqRun" x="0" y="203" fill="#ff9ecb">♪ Now playing · เพลงลับสำหรับทีม ♪</text>
+          <text class="mq-run" id="mqRun" x="0" y="203" fill="#ff9ecb">♪ Now playing · สำหรับทีม ♪</text>
         </g>
         <rect x="30" y="220" width="160" height="56" rx="8" fill="#fbf3e4" stroke="url(#jkGold)" stroke-width="3"/>
         <g font-family="Itim, cursive" font-size="10">
-          <g class="sl"><rect x="36" y="226" width="72" height="20" rx="4"/><text class="sk" x="41" y="240">A1</text><text class="sn" x="56" y="240">เพลงลับ ?</text></g>
-          <g class="sl"><rect x="112" y="226" width="72" height="20" rx="4"/><text class="sk" x="117" y="240">A2</text><text class="sn" x="132" y="240">เพลงลับ ?</text></g>
-          <g class="sl"><rect x="36" y="250" width="72" height="20" rx="4"/><text class="sk" x="41" y="264">B1</text><text class="sn" x="56" y="264">เพลงลับ ?</text></g>
-          <g class="sl"><rect x="112" y="250" width="72" height="20" rx="4"/><text class="sk" x="117" y="264">B2</text><text class="sn" x="132" y="264">เพลงลับ ?</text></g>
+          <g class="sl"><rect x="36" y="226" width="72" height="20" rx="4"/><text class="sk" x="41" y="240">A1</text><g transform="translate(78 236)"><g class="ic"><path d="M0 5 C-6.2 0.6 -6.8 -4.2 -3.4 -5 C-1.7 -5.3 -0.5 -4.3 0 -3 C0.5 -4.3 1.7 -5.3 3.4 -5 C6.8 -4.2 6.2 0.6 0 5 Z" fill="#e23a52"/><ellipse cx="-2.6" cy="-2.6" rx="1.3" ry=".8" transform="rotate(-35 -2.6 -2.6)" fill="#fff" opacity=".75"/></g></g></g>
+          <g class="sl"><rect x="112" y="226" width="72" height="20" rx="4"/><text class="sk" x="117" y="240">A2</text><g transform="translate(154 236)"><g class="ic"><path id="slStar" fill="#f7c948" stroke="#c98a1e" stroke-width=".7" stroke-linejoin="round"/></g></g></g>
+          <g class="sl"><rect x="36" y="250" width="72" height="20" rx="4"/><text class="sk" x="41" y="264">B1</text><g transform="translate(78 260)"><g class="ic" fill="none" stroke="#4a9bd8" stroke-width="1.3" stroke-linecap="round"><path d="M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3"/><path d="M-1.5 -4.7L0 -3.4L1.5 -4.7M-1.5 4.7L0 3.4L1.5 4.7M-5.3 -0.6L-3.6 -1.4L-3.9 -3.3M5.3 0.6L3.6 1.4L3.9 3.3M-3.9 3.3L-3.6 1.4L-5.3 0.6M3.9 -3.3L3.6 -1.4L5.3 -0.6" stroke-width="1"/></g></g></g>
+          <g class="sl"><rect x="112" y="250" width="72" height="20" rx="4"/><text class="sk" x="117" y="264">B2</text><g transform="translate(154 260)"><g class="ic"><path d="M0 -6.6 L4.2 -1.4 H2.3 L5.8 3.4 H-5.8 L-2.3 -1.4 H-4.2 Z" fill="#2f8f5b" stroke-linejoin="round"/><rect x="-1.1" y="3.4" width="2.2" height="2.3" rx=".5" fill="#8a5a2b"/><circle cy="-6.6" r="1.4" fill="#ffd451"/><circle cx="-1.8" cy="1.6" r=".9" fill="#ff5d6c"/><circle cx="1.6" cy="-.6" r=".8" fill="#ffd451"/></g></g></g>
         </g>
         <rect x="196" y="222" width="16" height="52" rx="6" fill="url(#jkGold)"/>
         <rect class="slothint" x="199.5" y="228" width="9" height="40" rx="4.5" fill="none" stroke="#fff3d6" stroke-width="1.6"/>
@@ -1134,6 +1136,7 @@ button{cursor:pointer}
     $('jkGrill').innerHTML = gr;
     $('jkStar').setAttribute('d', starPath(120, -5, 14, 6));
     $('jkLblStar').setAttribute('d', starPath(0, -5, 4, 1.8));
+    $('slStar').setAttribute('d', starPath(0, 0, 6.6, 2.9));
   })();
 
   function clink() {
@@ -1228,7 +1231,7 @@ button{cursor:pointer}
   function startJuke(quiet, hadFocus) {
     juke.classList.add('playing'); juke.classList.remove('hold');
     lightSlot(cur);
-    $('mqRun').textContent = `♪ Now playing · ช่อง ${SLOT_NAMES[cur] || '?'} · เพลงลับสำหรับทีม ♪`;
+    $('mqRun').textContent = `♪ Now playing · ช่อง ${SLOT_NAMES[cur] || '?'} · สำหรับทีม ♪`;
     $('yt').href = 'https://www.youtube.com/watch?v=' + SONGS[Math.max(0, cur)];
     try { $('mqRun').style.setProperty('--mqw', `${-Math.ceil($('mqRun').getComputedTextLength()) - 8}px`); } catch (e) {}
     if (!quiet) { clunk(); if (!ytOn) crackle(true); }
