@@ -859,7 +859,7 @@ button{cursor:pointer}
 
   // ---------- วาด ----------
   let last = 0, nextShoot = 4, shoot = null;
-  let sleigh = null, nextSleigh = t0 + 10, trail = [], moonGlow = 0, moonN = 0, moonLast = 0;
+  let sleigh = null, nextSleigh = Infinity, nextHeart = t0 + 9, trail = [], moonGlow = 0, moonN = 0, moonLast = 0;
   let rockets = [], fwp = [], fwFlash = [], fwUntil = 0;
   function drawBokeh(front, t, dt, fa) {
     for (const b of bokeh) {
@@ -908,9 +908,17 @@ button{cursor:pointer}
     // พลุ (อยู่หลังต้นไม้)
     if (rockets.length || fwp.length || fwFlash.length) drawFireworks(t, dt);
     // ซานต้าบินผ่านพระจันทร์ นานๆ ที
+    // นานๆ ทีพลุหัวใจจุดขึ้นเอง แล้วซานต้าบินตามมา
+    if (!reduce && !sleigh && t > nextHeart) {
+      if (state.modal >= 0 || document.hidden || t < fwUntil) nextHeart = t + 6;
+      else {
+        rockets.push({at: t, x: W * .78, y0: groundY - 10, ty: H * .17, dur: 1.1, kind: 'heart', big: true, soft: true, pal: 0});
+        nextSleigh = t + 1.7; nextHeart = t + 45 + Math.random() * 20;
+      }
+    }
     if (!reduce && !sleigh && t > nextSleigh) {
-      if (state.modal >= 0 || document.hidden) nextSleigh = t + 6;
-      else { sleigh = sleighPath(t); nextSleigh = t + sleigh.dur + 38 + Math.random() * 22; jingle(); }
+      if (state.modal >= 0 || document.hidden) nextSleigh = t + 3;
+      else { sleigh = sleighPath(t); nextSleigh = Infinity; jingle(); }
     }
     if (sleigh) {
       const k = (t - sleigh.t) / sleigh.dur, S = spr.sleigh[Math.floor(t * 6) % 2];
@@ -1138,6 +1146,7 @@ button{cursor:pointer}
       rockets.push({at, x: W * fx, y0: groundY - 10, ty: H * fy, dur: reduce ? .01 : .95 + Math.random() * .35, kind, big: fin, pal: (i * 2 + (fin ? 1 : 0)) % 5});
     }
     if (!reduce) nextSleigh = Math.min(nextSleigh, fin0 + 1.4);
+    nextHeart = Math.max(nextHeart, fwUntil + 25);
   }
   const FWPAL = [['#ff4d5e', '#ffd451'], ['#7dff9e', '#fff1c9'], ['#8fd3ff', '#ff8fd0'], ['#ffd451', '#fff1c9'], ['#ff8fd0', '#8fd3ff']];
   function explode(r, t) {
@@ -1147,7 +1156,7 @@ button{cursor:pointer}
     if (r.kind === 'heart') {
       for (let i = 0; i < 72; i++) {
         const a = i / 72 * Math.PI * 2, hx = 16 * Math.sin(a) ** 3, hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) - 2.5;
-        add(hx / 17 * R * 2.2, hy / 17 * R * 2.2, i % 3 ? '#ff8fd0' : '#ff4d5e', {g: 10, dr: 2.2, life: 2.4 + Math.random() * .4, tw: true});
+        add(hx / 17 * R * 2.2, hy / 17 * R * 2.2, i % 3 ? '#ff8fd0' : '#ff4d5e', {g: 10, dr: 2.2, life: r.soft ? 4.4 + Math.random() * .5 : 2.4 + Math.random() * .4, tw: true});
       }
     } else if (r.kind === 'ring') {
       for (let i = 0; i < 50; i++) { const a = i / 50 * Math.PI * 2; add(Math.cos(a) * R * 2.2, Math.sin(a) * R * 2.2, c1); }
@@ -1161,7 +1170,7 @@ button{cursor:pointer}
     if (fwp.length > 1100) fwp.splice(0, fwp.length - 1100);
     fwFlash.push({x: r.x, y: r.ty, t, col: r.kind === 'heart' ? '#ff8fd0' : r.kind === 'willow' ? '#ffd451' : c1});
     flash = Math.max(flash, .6);
-    boom(r.big);
+    if (!r.soft) boom(r.big); else if (state.music !== false) boom(true, .45);
   }
   function drawFireworks(t, dt) {
     const fsc = Math.max(.8, Math.min(1.5, Math.min(W, H) / 420));
@@ -1194,16 +1203,16 @@ button{cursor:pointer}
     if (!noiseBuf) { const n = Math.floor(actx.sampleRate * 1.2); noiseBuf = actx.createBuffer(1, n, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; }
     const src = actx.createBufferSource(); src.buffer = noiseBuf; return src;
   }
-  function boom(big) {
+  function boom(big, vol = 1) {
     if (!actx || actx.state !== 'running') return;
     try {
       const now = actx.currentTime, src = noise(), lp = actx.createBiquadFilter(), gn = actx.createGain();
       lp.type = 'lowpass'; lp.frequency.setValueAtTime(big ? 1000 : 1500, now); lp.frequency.exponentialRampToValueAtTime(110, now + .8);
-      gn.gain.setValueAtTime(.0001, now); gn.gain.exponentialRampToValueAtTime(big ? .55 : .35, now + .012); gn.gain.exponentialRampToValueAtTime(.0001, now + 1.1);
+      gn.gain.setValueAtTime(.0001, now); gn.gain.exponentialRampToValueAtTime((big ? .55 : .35) * vol, now + .012); gn.gain.exponentialRampToValueAtTime(.0001, now + 1.1);
       src.connect(lp).connect(gn).connect(actx.destination); src.start(now, Math.random() * .1); src.stop(now + 1.15);
       const o = actx.createOscillator(), og = actx.createGain();
       o.type = 'sine'; o.frequency.setValueAtTime(120, now); o.frequency.exponentialRampToValueAtTime(42, now + .35);
-      og.gain.setValueAtTime(.0001, now); og.gain.exponentialRampToValueAtTime(big ? .35 : .22, now + .01); og.gain.exponentialRampToValueAtTime(.0001, now + .45);
+      og.gain.setValueAtTime(.0001, now); og.gain.exponentialRampToValueAtTime((big ? .35 : .22) * vol, now + .01); og.gain.exponentialRampToValueAtTime(.0001, now + .45);
       o.connect(og).connect(actx.destination); o.start(now); o.stop(now + .5);
     } catch (e) {}
   }
@@ -1317,7 +1326,7 @@ button{cursor:pointer}
 
   $('replay').addEventListener('click', () => {
     t0 = performance.now() / 1000; merryShown = false; giftsShown = false; starLit = false; conf = [];
-    sleigh = null; trail = []; nextSleigh = t0 + 10;
+    sleigh = null; trail = []; nextSleigh = Infinity; nextHeart = t0 + 9;
     $('merry').classList.remove('on'); stage.classList.remove('gin', 'star');
   });
 
