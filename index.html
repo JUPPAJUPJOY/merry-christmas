@@ -191,6 +191,8 @@ button{cursor:pointer}
 .ticket{position:relative;margin:4px 0 12px;padding:18px 18px 16px;border-radius:12px;background:#ffe6ef;border:2px dashed var(--pink);
   -webkit-mask:radial-gradient(circle at 0 50%,#0000 11px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 11px,#000 12px) right/51% 100% no-repeat;
   mask:radial-gradient(circle at 0 50%,#0000 11px,#000 12px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,#0000 11px,#000 12px) right/51% 100% no-repeat}
+.sent{margin:-4px 0 0;font:400 15px/1.4 Itim,cursive;color:#8d86a0}
+.sent.ok{color:#2f8f5b}
 .tk-w{margin:0;font:700 24px/1.45 Mali,Sarabun,sans-serif;color:var(--dark);overflow-wrap:anywhere}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -309,6 +311,7 @@ button{cursor:pointer}
       <div class="ticket">
         <p class="tk-w" id="tkw"></p>
       </div>
+      <p class="sent" id="sent" role="status" hidden></p>
       <div class="row"><button class="ghost" id="ed">แก้คำขอ</button><button class="close" data-close>ปิด</button></div>
     </div>
   </section>
@@ -1454,7 +1457,29 @@ button{cursor:pointer}
     $('ask').hidden = state.coupon; $('cpn').hidden = !state.coupon;
     $('wish').value = state.wish;
     $('tkw').textContent = state.wish;
+    sendWish();
   }
+  // ออกคูปองแล้ว คำขอจะถูกส่งเข้า Google Form ของน้องจอย (ส่งครั้งเดียวต่อคำขอ ถ้าเน็ตหลุดจะลองใหม่เอง)
+  const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdF1Mdna-jG4WJjYLB3Q-fA4xi3yyG3sXEiJZxoyEr8kHoWXA/formResponse';
+  const FORM_FIELD = 'entry.943379972';
+  let sending = false, sendFail = false;
+  function sendWish() {
+    if (!state.coupon || !state.wish || sending) { showSent(); return; }
+    if (store.get('xm-sent', '') === state.wish) { showSent(); return; }
+    sending = true; sendFail = false; showSent();
+    const w = state.wish;
+    fetch(FORM, {method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams({[FORM_FIELD]: w})})
+      .then(() => { store.set('xm-sent', w); }, () => { sendFail = true; })
+      .then(() => { sending = false; if (state.wish !== w) sendWish(); else showSent(); });
+  }
+  function showSent() {
+    const el = $('sent');
+    if (!state.coupon) { el.hidden = true; return; }
+    const ok = store.get('xm-sent', '') === state.wish;
+    el.hidden = false; el.classList.toggle('ok', ok);
+    el.textContent = ok ? 'ส่งถึงน้องจอยแล้ว ✓' : sending ? 'กำลังส่งให้น้องจอย…' : 'ยังส่งไม่ได้ เน็ตอาจหลุด เดี๋ยวลองส่งใหม่ให้นะ';
+  }
+  addEventListener('online', () => { if (sendFail) sendWish(); });
   $('wish').addEventListener('input', e => { state.wish = e.target.value; store.set('xm-wish', {wish: state.wish, coupon: state.coupon}); });
   $('mk').addEventListener('click', () => {
     const w = $('wish').value.trim();
