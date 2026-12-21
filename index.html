@@ -365,7 +365,7 @@ button{cursor:pointer}
   let cells = [], orns = [], lights = [], flakes = [], sparks = [], conf = [], glit = [], starSp = [];
   let skyStars = [], bigStars = [], glints = [], bokeh = [];
   let auroraH = 0, starLit = false;
-  let star = {x: 0, y: 0, r: 0}, base = 0, groundY = 0, TT = null;
+  let star = {x: 0, y: 0, r: 0}, moon = {x: -999, y: -999, r: 0}, base = 0, groundY = 0, TT = null;
   const spr = {};
   let t0 = performance.now() / 1000, flash = 0, merryShown = false, giftsShown = false;
   const ptr = {x: 0, y: 0, on: false};
@@ -648,6 +648,7 @@ button{cursor:pointer}
     x.globalAlpha = 1;
     // พระจันทร์เสี้ยว
     const mr = Math.max(11, Math.min(W, H) * .04), mx = Math.max(mr * 2.2, W * .13), my = mr * 2.4;
+    moon = {x: mx, y: my, r: mr};
     const mg = x.createRadialGradient(mx, my, mr * .5, mx, my, mr * 5);
     mg.addColorStop(0, 'rgba(255,240,200,.3)'); mg.addColorStop(1, 'rgba(255,240,200,0)');
     x.fillStyle = mg; x.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
@@ -762,6 +763,8 @@ button{cursor:pointer}
     const R0 = cw * 2.3;
     spr.balls = BALLS.map(([b, l, d]) => [ballSprite(R0, b, l, d, false), ballSprite(R0, b, l, d, true)]);
     spr.cane = caneSprite(R0); spr.ostar = ostarSprite(R0);
+    const sw = Math.max(60, Math.min(150, Math.min(W, H * 1.3) * .18));
+    spr.sleigh = [sleighSprite(sw, 0), sleighSprite(sw, 1)];
     for (const o of orns) {
       o.spr = o.type === 'cane' ? spr.cane : o.type === 'star' ? spr.ostar : spr.balls[o.ci][o.band ? 1 : 0];
       const k = o.R / o.spr.R * (o.type === 'cane' ? .8 : 1); o.w = o.spr.w * k; o.h = o.spr.h * k;
@@ -808,8 +811,56 @@ button{cursor:pointer}
     return {c, w, h, R};
   }
 
+  // เลื่อนซานต้า + กวาง 3 ตัว: เงาดำขอบเรืองแสงจันทร์ หันขวา (ph = ท่าขาวิ่ง 0/1)
+  function sleighSprite(sw, ph) {
+    const s = sw / 104, pad = 6, w = sw + pad * 2, h = 37 * s + pad * 2, A = mk(w, h), x = A.x;
+    x.translate(pad, pad); x.scale(s, s); x.translate(0, 2.5);
+    x.fillStyle = x.strokeStyle = '#1a1440'; x.lineCap = x.lineJoin = 'round';
+    const line = (pts, lw) => { x.lineWidth = lw; x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
+    const oval = (cx, cy, rx, ry, r = 0) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, r, 0, 7); x.fill(); };
+    // สายเทียม + บังเหียน
+    line([[29, 22], [39, 23.2]], .7); line([[53, 21.4], [59, 19.4]], .7); line([[73, 17.4], [79, 15.4]], .7);
+    line([[24, 14], [38, 15.8], [51.5, 19]], .5);
+    // ถุงของขวัญ
+    oval(7.5, 16.5, 4.8, 5.6, -.3); line([[8.6, 11.2], [9.9, 8.9]], 1.2);
+    // ซานต้า
+    oval(15.6, 17.6, 4.7, 5.1); oval(17.7, 11.3, 2.7, 2.6); oval(19.4, 13.2, 2.1, 2.3, .4);
+    x.beginPath(); x.moveTo(15, 10.4); x.quadraticCurveTo(15.2, 6, 11.8, 7); x.quadraticCurveTo(17.5, 5, 20.4, 9.9); x.closePath(); x.fill();
+    oval(11.7, 6.9, 1.25, 1.25);
+    line([[17, 15.6], [21.5, 15.2], [24, 14]], 1.7);
+    // ตัวเลื่อน
+    x.beginPath(); x.moveTo(2.5, 18.5); x.quadraticCurveTo(1.5, 25, 5, 27.5); x.lineTo(23, 27.5);
+    x.quadraticCurveTo(29.5, 27, 29.5, 21); x.quadraticCurveTo(29.5, 17.5, 27, 18.2); x.quadraticCurveTo(25.5, 19.2, 26.5, 20.6);
+    x.quadraticCurveTo(25, 22.5, 21, 22.5); x.lineTo(9, 22.5); x.quadraticCurveTo(6, 22.5, 5.5, 19); x.closePath(); x.fill();
+    line([[8, 27], [8, 31.5]], 1.1); line([[21, 27], [21, 31.5]], 1.1);
+    x.lineWidth = 1.1; x.beginPath(); x.moveTo(3, 30.5); x.quadraticCurveTo(3.5, 31.5, 6, 31.5); x.lineTo(25, 31.5);
+    x.quadraticCurveTo(31, 31.5, 31, 27.5); x.quadraticCurveTo(31, 25.5, 29.5, 26); x.stroke();
+    // กวาง
+    const deer = (cx, cy, q) => {
+      x.save(); x.translate(cx, cy); x.rotate(-.12);
+      oval(0, 0, 7.2, 3.3);
+      x.beginPath(); x.moveTo(4.2, -1.8); x.quadraticCurveTo(7.5, -3.5, 8.6, -7); x.lineTo(10.6, -6.4); x.quadraticCurveTo(9.4, -2, 6.4, 1.4); x.closePath(); x.fill();
+      oval(10.6, -7.1, 2.7, 1.7, .3); oval(12.9, -6.2, 1.4, 1, .3);
+      line([[9.4, -8], [7.8, -8.7]], .9);
+      line([[10, -8.4], [8.6, -11.6], [6.4, -13.4]], .75); line([[8.8, -11.1], [10.3, -13.6]], .7); line([[7.6, -12.6], [7.6, -14.6]], .65); line([[11, -8.4], [10.8, -11]], .7);
+      line([[-6.8, -1.2], [-8.6, -2.6]], 1.1);
+      const L = q ? [[[4.5, 1.5], [8.5, 4.5], [11.5, 4]], [[3.5, 2], [6.5, 5.8], [9, 6.2]], [[-4.5, 1.5], [-9, 3.5], [-12.5, 2.6]], [[-3.5, 2], [-7.5, 5], [-10.5, 5.2]]]
+        : [[[4.5, 1.5], [6.5, 5.2], [5, 8]], [[3.5, 2], [4.5, 6], [3, 8.4]], [[-4.5, 1.5], [-6.5, 5], [-5, 8]], [[-3.5, 2], [-4, 6], [-2.5, 8.2]]];
+      for (const pt of L) line(pt, 1.15);
+      x.restore();
+    };
+    deer(46, 22.5, ph); deer(66, 18.5, 1 - ph); deer(86, 14.5, ph);
+    const {c, x: o} = mk(w, h);
+    o.shadowColor = 'rgba(255,236,190,.75)'; o.shadowBlur = 5 * dpr;
+    o.drawImage(A.c, 0, 0, w, h);
+    // จมูกรูดอล์ฟ (ตำแหน่งเทียบกับกลางสไปรต์)
+    return {c, w, h, s, nx: pad + 99.3 * s - w / 2, ny: pad + 9.4 * s - h / 2};
+  }
+
   // ---------- วาด ----------
   let last = 0, nextShoot = 4, shoot = null;
+  let sleigh = null, nextSleigh = t0 + 10, trail = [], moonGlow = 0, moonN = 0, moonLast = 0;
+  let rockets = [], fwp = [], fwFlash = [], fwUntil = 0;
   function drawBokeh(front, t, dt, fa) {
     for (const b of bokeh) {
       if (b.front !== front) continue;
@@ -846,6 +897,50 @@ button{cursor:pointer}
         const lg = g.createLinearGradient(x, y, ex, ey); lg.addColorStop(0, `rgba(255,255,255,${a})`); lg.addColorStop(1, 'rgba(255,255,255,0)');
         g.globalAlpha = 1; g.strokeStyle = lg; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
       }
+    }
+
+    // พระจันทร์เรืองแสงตอนแตะ (ใบ้เบาๆ ว่ามีอะไรซ่อนอยู่)
+    if (moonGlow > 0) {
+      const z = moon.r * (4 + 4 * moonGlow);
+      g.globalAlpha = moonGlow * .75; g.drawImage(spr.glow['#fff1c9'], moon.x - z / 2, moon.y - z / 2, z, z);
+      moonGlow = Math.max(0, moonGlow - dt * .8);
+    }
+    // พลุ (อยู่หลังต้นไม้)
+    if (rockets.length || fwp.length || fwFlash.length) drawFireworks(t, dt);
+    // ซานต้าบินผ่านพระจันทร์ นานๆ ที
+    if (!reduce && !sleigh && t > nextSleigh) {
+      if (state.modal >= 0 || document.hidden) nextSleigh = t + 6;
+      else { sleigh = sleighPath(t); nextSleigh = t + sleigh.dur + 38 + Math.random() * 22; jingle(); }
+    }
+    if (sleigh) {
+      const k = (t - sleigh.t) / sleigh.dur, S = spr.sleigh[Math.floor(t * 6) % 2];
+      if (k >= 1) sleigh = null;
+      else {
+        const {P0, P1, P2} = sleigh, iu = 1 - k;
+        const sx = iu * iu * P0.x + 2 * iu * k * P1.x + k * k * P2.x, sy = iu * iu * P0.y + 2 * iu * k * P1.y + k * k * P2.y + Math.sin(t * 3.2) * S.h * .05;
+        const ang = Math.max(-.5, Math.min(.12, .75 * Math.atan2(iu * (P1.y - P0.y) + k * (P2.y - P1.y), iu * (P1.x - P0.x) + k * (P2.x - P1.x))));
+        const co = Math.cos(ang), si = Math.sin(ang), rx = -S.w * .38, ry = S.h * .3;
+        for (let n = 0; n < 2; n++) trail.push({x: sx + rx * co - ry * si, y: sy + rx * si + ry * co, t, z: S.h * (.25 + Math.random() * .3), vx: (Math.random() - .5) * 14, vy: 8 + Math.random() * 12, gold: Math.random() < .5});
+        sleigh.x = sx; sleigh.y = sy; sleigh.a = ang; sleigh.S = S;
+      }
+    }
+    if (trail.length) {
+      trail = trail.filter(p => t - p.t < 1.3);
+      for (const p of trail) {
+        const k = (t - p.t) / 1.3, z = p.z * (1 - k * .5);
+        g.globalAlpha = (1 - k) ** 1.4 * .9;
+        g.drawImage(p.gold ? spr.glow['#ffd451'] : spr.flare, p.x + p.vx * k - z / 2, p.y + p.vy * k - z / 2, z, z);
+      }
+    }
+    if (sleigh && sleigh.S) {
+      const S = sleigh.S;
+      g.save(); g.translate(sleigh.x, sleigh.y); g.rotate(sleigh.a);
+      g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+      g.drawImage(S.c, -S.w / 2, -S.h / 2, S.w, S.h);
+      g.globalCompositeOperation = 'lighter';
+      const z = S.s * 12 * (1 + .25 * Math.sin(t * 7));
+      g.globalAlpha = .95; g.drawImage(spr.glow['#ff4d5e'], S.nx - z / 2, S.ny - z / 2, z, z);
+      g.restore();
     }
     drawBokeh(false, t, dt, fa);
     for (const s of glints) { const a = Math.max(0, Math.sin(t * s.sp + s.ph)) ** 10; if (a < .03) continue; g.globalAlpha = a; g.drawImage(spr.flare, s.x - s.s / 2, s.y - s.s / 2, s.s, s.s); }
@@ -998,6 +1093,132 @@ button{cursor:pointer}
     } catch (e) {}
   }
 
+  // ---------- ซานต้า + พลุลับ (แตะพระจันทร์ 5 ครั้ง) ----------
+  function sleighPath(t) {
+    const S = spr.sleigh[0];
+    const P0 = {x: -S.w * .6, y: moon.y + Math.max(moon.r * 2.6, S.h * 1.2)};
+    const P2 = {x: Math.max(moon.x + S.w * .9, Math.min(W * .42, star.x - star.r * 1.5)), y: -S.h};
+    const P1 = {x: 2 * moon.x - (P0.x + P2.x) / 2, y: 2 * moon.y - (P0.y + P2.y) / 2};
+    return {t, dur: 5.2, P0, P1, P2};
+  }
+  // กระดิ่งเลื่อนเบาๆ (เฉพาะตอนเสียงเปิดอยู่แล้ว)
+  function jingle() {
+    if (!actx || actx.state !== 'running' || state.music === false) return;
+    try {
+      const now = actx.currentTime, out = verb || actx.destination;
+      for (let i = 0; i < 16; i++) {
+        const at = now + .6 + i * .19 + Math.random() * .05, f = [2349, 2637, 2960, 3136][i % 4], v = .02 * Math.sin(Math.PI * (i + .5) / 16);
+        for (const [m, vv, d] of [[1, v, .35], [2.76, v * .5, .18], [5.4, v * .25, .1]]) {
+          const o = actx.createOscillator(), gn = actx.createGain();
+          o.type = 'sine'; o.frequency.value = f * m;
+          gn.gain.setValueAtTime(.0001, at); gn.gain.exponentialRampToValueAtTime(vv, at + .003); gn.gain.exponentialRampToValueAtTime(.0001, at + d);
+          o.connect(gn); gn.connect(actx.destination); if (out !== actx.destination) gn.connect(out);
+          o.start(at); o.stop(at + d + .02);
+        }
+      }
+    } catch (e) {}
+  }
+  function moonTap() {
+    const now = performance.now() / 1000;
+    if (now < fwUntil) { chime(.95); moonGlow = 1; return; }
+    moonN = now - moonLast > 1.6 ? 1 : moonN + 1; moonLast = now;
+    moonGlow = Math.min(1, .25 + moonN * .17);
+    chime(Math.min(.99, .1 + moonN * .17));
+    if (moonN >= 5) { moonN = 0; fireworks(); }
+  }
+  function fireworks() {
+    const now = performance.now() / 1000, n = reduce ? 4 : 21, fin0 = now + (reduce ? 0 : (n - 3) * .36 + .7);
+    fwUntil = fin0 + (reduce ? 4 : 3.2);
+    for (let i = 0; i < n; i++) {
+      const fin = n - i <= 3, f = i - (n - 3), mid = !fin && i % 5 === 4;
+      const kind = fin ? ['willow', 'heart', 'peony'][f] : ['peony', 'ring', 'peony', 'willow'][i % 4];
+      const fx = fin ? [.22, .78, .5][f] : mid ? .38 + Math.random() * .24 : i % 2 ? .07 + Math.random() * .27 : .66 + Math.random() * .27;
+      const fy = fin ? [.2, .17, .06][f] : mid ? .03 + Math.random() * .05 : .05 + Math.random() * .3;
+      const at = reduce ? now + i * .6 : fin ? fin0 + f * .35 : now + i * .36 - (i % 4 === 3 ? .3 : 0) + Math.random() * .12;
+      rockets.push({at, x: W * fx, y0: groundY - 10, ty: H * fy, dur: reduce ? .01 : .95 + Math.random() * .35, kind, big: fin, pal: (i * 2 + (fin ? 1 : 0)) % 5});
+    }
+    if (!reduce) nextSleigh = Math.min(nextSleigh, fin0 + 1.4);
+  }
+  const FWPAL = [['#ff4d5e', '#ffd451'], ['#7dff9e', '#fff1c9'], ['#8fd3ff', '#ff8fd0'], ['#ffd451', '#fff1c9'], ['#ff8fd0', '#8fd3ff']];
+  function explode(r, t) {
+    const fsc = Math.max(.8, Math.min(1.5, Math.min(W, H) / 420)), R = Math.min(W, H) * (r.big ? .23 : .16 + Math.random() * .06), sp = reduce ? .5 : 1;
+    const add = (vx, vy, col, o) => fwp.push(Object.assign({x: r.x, y: r.ty, vx: vx * sp, vy: vy * sp, t, life: 1.6 + Math.random() * .6, col, g: 40, dr: 2.2, z: 12 * fsc, ph: Math.random() * 6.28, tw: false}, o));
+    const [c1, c2] = FWPAL[r.pal];
+    if (r.kind === 'heart') {
+      for (let i = 0; i < 72; i++) {
+        const a = i / 72 * Math.PI * 2, hx = 16 * Math.sin(a) ** 3, hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) - 2.5;
+        add(hx / 17 * R * 2.2, hy / 17 * R * 2.2, i % 3 ? '#ff8fd0' : '#ff4d5e', {g: 10, dr: 2.2, life: 2.4 + Math.random() * .4, tw: true});
+      }
+    } else if (r.kind === 'ring') {
+      for (let i = 0; i < 50; i++) { const a = i / 50 * Math.PI * 2; add(Math.cos(a) * R * 2.2, Math.sin(a) * R * 2.2, c1); }
+      for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2 + .1; add(Math.cos(a) * R * 1.1, Math.sin(a) * R * 1.1, c2); }
+    } else if (r.kind === 'willow') {
+      for (let i = 0; i < 80; i++) { const a = Math.random() * 6.28, v = R * 2 * (.6 + Math.random() * .4); add(Math.cos(a) * v, Math.sin(a) * v, '#ffd451', {g: 70, dr: 1.7, life: 2.6 + Math.random() * .6, tw: true}); }
+      crackle();
+    } else {
+      for (let i = 0; i < 72; i++) { const a = Math.random() * 6.28, v = R * 2.2 * (.7 + Math.random() * .3); add(Math.cos(a) * v, Math.sin(a) * v, i % 4 ? c1 : c2, {tw: Math.random() < .3}); }
+    }
+    if (fwp.length > 1100) fwp.splice(0, fwp.length - 1100);
+    fwFlash.push({x: r.x, y: r.ty, t, col: r.kind === 'heart' ? '#ff8fd0' : r.kind === 'willow' ? '#ffd451' : c1});
+    flash = Math.max(flash, .6);
+    boom(r.big);
+  }
+  function drawFireworks(t, dt) {
+    const fsc = Math.max(.8, Math.min(1.5, Math.min(W, H) / 420));
+    fwFlash = fwFlash.filter(f => t - f.t < .6);
+    for (const f of fwFlash) { const k = (t - f.t) / .6, z = Math.min(W, H) * 1.1; g.globalAlpha = .38 * (1 - k) ** 2; g.drawImage(spr.glow[f.col], f.x - z / 2, f.y - z / 2, z, z); }
+    for (const r of rockets) {
+      if (t < r.at) continue;
+      const p = Math.min(1, (t - r.at) / r.dur);
+      for (let j = 6; j >= 0; j--) {
+        const pj = Math.max(0, p - j * .035), y = r.y0 + (r.ty - r.y0) * (1 - (1 - pj) ** 2.2), z = (j ? 5 : 8) * fsc;
+        g.globalAlpha = (1 - j / 7) * .85; g.drawImage(spr.glow['#fff1c9'], r.x + Math.sin((t - r.at) * 9 - j) * 1.2 - z / 2, y - z / 2, z, z);
+      }
+      if (p >= 1) { r.done = true; explode(r, t); }
+    }
+    rockets = rockets.filter(r => !r.done);
+    fwp = fwp.filter(p => t - p.t < p.life);
+    for (const p of fwp) {
+      const k = (t - p.t) / p.life, dk = Math.exp(-p.dr * dt);
+      p.vx *= dk; p.vy = p.vy * dk + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      let a = (1 - k) ** 1.2;
+      if (p.tw && k > .45) a *= Math.sin(t * 38 + p.ph) > -.2 ? 1 : .15;
+      const z = p.z * (1.1 - k * .5);
+      g.globalAlpha = a * .45; g.drawImage(spr.glow[p.col], p.x - p.vx * .05 - z / 2, p.y - p.vy * .05 - z / 2, z, z);
+      g.globalAlpha = a; g.drawImage(spr.glow[p.col], p.x - z / 2, p.y - z / 2, z, z);
+      if (k < .2) { const z2 = z * .55; g.globalAlpha = 1 - k / .2; g.drawImage(spr.glow['#fff1c9'], p.x - z2 / 2, p.y - z2 / 2, z2, z2); }
+    }
+  }
+  let noiseBuf = null;
+  function noise() {
+    if (!noiseBuf) { const n = Math.floor(actx.sampleRate * 1.2); noiseBuf = actx.createBuffer(1, n, actx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; }
+    const src = actx.createBufferSource(); src.buffer = noiseBuf; return src;
+  }
+  function boom(big) {
+    if (!actx || actx.state !== 'running') return;
+    try {
+      const now = actx.currentTime, src = noise(), lp = actx.createBiquadFilter(), gn = actx.createGain();
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(big ? 1000 : 1500, now); lp.frequency.exponentialRampToValueAtTime(110, now + .8);
+      gn.gain.setValueAtTime(.0001, now); gn.gain.exponentialRampToValueAtTime(big ? .55 : .35, now + .012); gn.gain.exponentialRampToValueAtTime(.0001, now + 1.1);
+      src.connect(lp).connect(gn).connect(actx.destination); src.start(now, Math.random() * .1); src.stop(now + 1.15);
+      const o = actx.createOscillator(), og = actx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(120, now); o.frequency.exponentialRampToValueAtTime(42, now + .35);
+      og.gain.setValueAtTime(.0001, now); og.gain.exponentialRampToValueAtTime(big ? .35 : .22, now + .01); og.gain.exponentialRampToValueAtTime(.0001, now + .45);
+      o.connect(og).connect(actx.destination); o.start(now); o.stop(now + .5);
+    } catch (e) {}
+  }
+  function crackle() {
+    if (!actx || actx.state !== 'running') return;
+    try {
+      const now = actx.currentTime, hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500; hp.connect(actx.destination);
+      for (let i = 0; i < 26; i++) {
+        const at = now + .7 + Math.random() * 1.6, src = noise(), gn = actx.createGain();
+        gn.gain.setValueAtTime(.0001, at); gn.gain.exponentialRampToValueAtTime(.06 + Math.random() * .05, at + .002); gn.gain.exponentialRampToValueAtTime(.0001, at + .03);
+        src.connect(gn).connect(hp); src.start(at, Math.random()); src.stop(at + .04);
+      }
+    } catch (e) {}
+  }
+
   // ---------- กล่องดนตรี: We Wish You a Merry Christmas (เพลงพื้นบ้าน หมดลิขสิทธิ์แล้ว) ----------
   // ทำนอง: [โน้ต MIDI, จำนวนจังหวะ] จังหวะ 3/4 คีย์ G
   const BEAT = 0.46;
@@ -1085,7 +1306,8 @@ button{cursor:pointer}
   const at = e => { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; };
   cv.addEventListener('pointermove', e => { at(e); ptr.on = e.pointerType === 'mouse' || e.buttons > 0 || e.pressure > 0; });
   cv.addEventListener('pointerdown', e => {
-    at(e); ptr.on = true; flash = 1; chime(ptr.x / W); autoMusic();
+    at(e); ptr.on = true; flash = 1; autoMusic();
+    if (Math.hypot(ptr.x - moon.x, ptr.y - moon.y) < moon.r * 1.9 + 14) moonTap(); else chime(ptr.x / W);
     const cols5 = ['#fff3d6', '#ff9ecb', '#ff5d6c', '#9fd8ff', '#ffd451'];
     for (let n = 0; n < 16; n++) { const a = Math.random() * 6.28, v = 40 + Math.random() * 100; sparks.push({x: ptr.x, y: ptr.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 30, t: performance.now() / 1000, col: cols5[n % 5]}); }
     for (const o of orns) if (Math.hypot(o.xc - ptr.x, o.yc - ptr.y) < cw * 9) o.kick = .4;
@@ -1095,6 +1317,7 @@ button{cursor:pointer}
 
   $('replay').addEventListener('click', () => {
     t0 = performance.now() / 1000; merryShown = false; giftsShown = false; starLit = false; conf = [];
+    sleigh = null; trail = []; nextSleigh = t0 + 10;
     $('merry').classList.remove('on'); stage.classList.remove('gin', 'star');
   });
 
