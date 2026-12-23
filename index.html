@@ -99,15 +99,19 @@ button{cursor:pointer}
 
 /* ลูกแก้วหิมะ */
 .card.pc{background:none;box-shadow:none;padding:6px 0;overflow:visible}
-.globe{position:relative;display:block;margin:0 auto;padding:0;border:0;background:none;width:min(100%,340px,calc((100vh - 120px)*.787));aspect-ratio:340/432;touch-action:manipulation;transform-origin:50% 94%}
-@supports (height:100svh){.globe{width:min(100%,340px,calc((100svh - 120px)*.787))}}
+.globe{position:relative;display:block;margin:0 auto;padding:0;border:0;background:none;width:min(100%,340px,calc((100vh - 176px)*.829));aspect-ratio:340/410;touch-action:manipulation;transform-origin:50% 94%}
+@supports (height:100svh){.globe{width:min(100%,340px,calc((100svh - 176px)*.829))}}
 .globe:focus-visible{outline-offset:6px;border-radius:24px}
-.glb-in{position:absolute;left:5.88%;top:3.24%;width:88.24%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b2260;isolation:isolate}
+.glb-in{position:absolute;left:5.88%;top:3.41%;width:88.24%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#1b2260;isolation:isolate}
 .glb-in img{position:absolute;left:-1.97%;top:-11.4%;width:113.4%;height:auto;max-width:none;display:block}
 .glb-in svg,.glb-in canvas,.glb-fog{position:absolute;inset:0;width:100%;height:100%}
 .glb-fog{background:radial-gradient(circle at 50% 60%,#fff,#dbe5ff);opacity:0}
 .glb-fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.glb-cap{font:400 18.5px Itim,cursive;fill:#5b2f08}
+.veil.dk{background:rgb(8 9 24/.9)}
+.gnote{margin:8px auto 0;font:400 25px/1.4 Itim,cursive;text-align:center;color:#fff6dc;text-shadow:0 0 16px rgb(255 214 130/.7),0 2px 4px rgb(0 0 0/.8)}
+.gnote span{display:inline-block;padding:0 8px}
+.gnote.dev span{animation:write 1.1s ease-out 2.2s both}
+@keyframes write{from{opacity:0;clip-path:inset(-12px 100% -20px -12px)}to{opacity:1;clip-path:inset(-12px -12px -20px -12px)}}
 .glb-b{animation:tw 1.8s ease-in-out infinite;animation-delay:calc(var(--k)*-.43s)}
 .globe.dev{animation:globin .75s cubic-bezier(.3,1.4,.6,1) both}
 .globe.dev .glb-fog{animation:gfog 2.8s ease-out both}
@@ -232,7 +236,7 @@ button{cursor:pointer}
 
 <div class="veil" id="veil">
   <section class="card pc" id="c0" role="dialog" aria-modal="true" aria-label="ลูกแก้วหิมะ" hidden>
-    <button class="globe" id="globe" aria-label="ลูกแก้วหิมะ ข้างในเป็นรูปช่อดอกบัวสีขาว ป้ายเขียนว่า ดีใจที่ได้เจอทีมในปีนี้นะคะ แตะเพื่อเขย่าให้หิมะฟุ้ง">
+    <button class="globe" id="globe" aria-label="ลูกแก้วหิมะ ข้างในเป็นรูปช่อดอกบัวสีขาว แตะเพื่อเขย่าให้หิมะฟุ้ง">
       <span class="glb-in"><img id="polImg" data-src="photo.jpg" alt=""><svg class="glb-deco" viewBox="0 0 300 300" aria-hidden="true"><defs>
 <linearGradient id="gT" x1="0" x2="1"><stop offset="0" stop-color="#3fae6f"/><stop offset=".5" stop-color="#1f7a4a"/><stop offset="1" stop-color="#0f4a2e"/></linearGradient>
 <radialGradient id="gBr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffd0d6"/><stop offset=".35" stop-color="#ee3a50"/><stop offset="1" stop-color="#8a0f22"/></radialGradient>
@@ -252,7 +256,7 @@ button{cursor:pointer}
 <rect x="212" y="236" width="17" height="15" rx="1" fill="#d42c43"/><rect x="224.2" y="236" width="4.8" height="15" fill="#000" opacity=".14"/><rect x="211" y="235" width="19" height="4.4" rx="1" fill="#f4607a"/><rect x="218.9" y="235" width="3.2" height="16" fill="#f5c542"/><path d="M220.5 235c-2 -6 -9 -6 -7 -1.5c1 2 5 1.6 7 1.5c2 .1 6 .5 7 -1.5c2 -4.5 -5 -4.5 -7 1.5Z" fill="#f5c542"/><rect x="228" y="242" width="13" height="11" rx="1" fill="#fbf3e4"/><rect x="237.4" y="242" width="3.6" height="11" fill="#000" opacity=".14"/><rect x="227" y="241" width="15" height="4.4" rx="1" fill="#ffffff"/><rect x="232.9" y="241" width="3.2" height="12" fill="#2fa067"/><path d="M234.5 241c-2 -6 -9 -6 -7 -1.5c1 2 5 1.6 7 1.5c2 .1 6 .5 7 -1.5c2 -4.5 -5 -4.5 -7 1.5Z" fill="#2fa067"/>
 <path d="M0 246Q40 230 88 246T170 256T236 250T300 240V300H0Z" fill="url(#gM)"/>
 </svg><canvas id="gsnow" aria-hidden="true"></canvas><span class="glb-fog"></span></span>
-      <svg class="glb-fx" viewBox="0 0 340 432" aria-hidden="true"><defs>
+      <svg class="glb-fx" viewBox="0 0 340 410" aria-hidden="true"><defs>
 <radialGradient id="gG" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#cfe0ff" stop-opacity="0"/><stop offset=".94" stop-color="#b9d0ff" stop-opacity=".2"/><stop offset="1" stop-color="#eaf2ff" stop-opacity=".62"/></radialGradient>
 <linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#cfdcff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
 <linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
@@ -261,21 +265,19 @@ button{cursor:pointer}
 <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset=".5" stop-color="#f0c458"/><stop offset="1" stop-color="#fbe39a"/></linearGradient>
 <radialGradient id="gW"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs>
-<ellipse cx="170" cy="414" rx="166" ry="15" fill="url(#gW)"/>
+<ellipse cx="170" cy="392" rx="160" ry="14" fill="url(#gW)"/>
 <circle cx="170" cy="164" r="150" fill="url(#gG)"/><circle cx="170" cy="164" r="149.4" fill="none" stroke="url(#gE)" stroke-width="1.6"/>
 <path d="M50 118C62 78 88 50 124 36C132 33 135 40 128 44C98 59 76 84 64 122C61 131 47 128 50 118Z" fill="url(#gH)"/><ellipse cx="55" cy="146" rx="4.2" ry="7" fill="#fff" opacity=".55" transform="rotate(10 55 146)"/>
 <path d="M298 208C290 234 276 254 258 270" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" opacity=".34"/>
-<path d="M77 298C77 313 263 313 263 298L264 306C268 340 280 368 292 388C292 414 48 414 48 388C60 368 72 340 76 306Z" fill="url(#gR)"/>
+<g transform="translate(0 306) scale(1 .72) translate(0 -306)"><path d="M77 298C77 313 263 313 263 298L264 306C268 340 280 368 292 388C292 414 48 414 48 388C60 368 72 340 76 306Z" fill="url(#gR)"/></g>
 <path d="M76 306C76 321 264 321 264 306L265 314C265 329 75 329 75 314Z" fill="#000" opacity=".18"/>
 <path d="M80 288C80 300 260 300 260 288L262 304C262 319 78 319 78 304Z" fill="url(#gO)"/><path d="M80 288C80 300 260 300 260 288" fill="none" stroke="#fff6cc" stroke-width="1.4" opacity=".8"/>
-<path d="M46 386C46 409 294 409 294 386L297 398C297 424 43 424 43 398Z" fill="url(#gO)"/><path d="M46 386C46 409 294 409 294 386" fill="none" stroke="#fff6cc" stroke-width="1.3" opacity=".75"/>
-<path d="M71 333L79.2 332.8L87.5 334.1L95.8 336.9L104 336.4L112.2 337.3L120.5 339.8L128.8 338.8L137 339.4L145.2 341.4L153.5 340.1L161.8 340.3L170 342L178.2 340.3L186.5 340.1L194.8 341.4L203 339.4L211.2 338.8L219.5 339.8L227.8 337.3L236 336.4L244.2 336.9L252.5 334.1L260.8 332.8L269 333" fill="none" stroke="#3a0711" stroke-width="1.2"/><g class="glb-b" style="--k:0"><circle cx="78" cy="336" r="7" fill="#ffd451" opacity=".28"/><circle cx="78" cy="336" r="3.1" fill="#ffe07a"/></g><g class="glb-b" style="--k:1"><circle cx="101" cy="339.9" r="7" fill="#7dff9e" opacity=".28"/><circle cx="101" cy="339.9" r="3.1" fill="#a6ffbd"/></g><g class="glb-b" style="--k:2"><circle cx="124" cy="342.8" r="7" fill="#8fd3ff" opacity=".28"/><circle cx="124" cy="342.8" r="3.1" fill="#b8e4ff"/></g><g class="glb-b" style="--k:3"><circle cx="147" cy="344.4" r="7" fill="#ff8fd0" opacity=".28"/><circle cx="147" cy="344.4" r="3.1" fill="#ffb3df"/></g><g class="glb-b" style="--k:4"><circle cx="170" cy="345" r="7" fill="#ffd451" opacity=".28"/><circle cx="170" cy="345" r="3.1" fill="#ffe07a"/></g><g class="glb-b" style="--k:5"><circle cx="193" cy="344.4" r="7" fill="#7dff9e" opacity=".28"/><circle cx="193" cy="344.4" r="3.1" fill="#a6ffbd"/></g><g class="glb-b" style="--k:6"><circle cx="216" cy="342.8" r="7" fill="#8fd3ff" opacity=".28"/><circle cx="216" cy="342.8" r="3.1" fill="#b8e4ff"/></g><g class="glb-b" style="--k:7"><circle cx="239" cy="339.9" r="7" fill="#ff8fd0" opacity=".28"/><circle cx="239" cy="339.9" r="3.1" fill="#ffb3df"/></g><g class="glb-b" style="--k:8"><circle cx="262" cy="336" r="7" fill="#ffd451" opacity=".28"/><circle cx="262" cy="336" r="3.1" fill="#ffe07a"/></g>
+<g transform="translate(0 -23)"><path d="M46 386C46 409 294 409 294 386L297 398C297 424 43 424 43 398Z" fill="url(#gO)"/><path d="M46 386C46 409 294 409 294 386" fill="none" stroke="#fff6cc" stroke-width="1.3" opacity=".75"/></g>
+<path d="M71 335L79.2 334.8L87.5 336.1L95.8 338.9L104 338.4L112.2 339.3L120.5 341.8L128.8 340.8L137 341.4L145.2 343.4L153.5 342.1L161.8 342.3L170 344L178.2 342.3L186.5 342.1L194.8 343.4L203 341.4L211.2 340.8L219.5 341.8L227.8 339.3L236 338.4L244.2 338.9L252.5 336.1L260.8 334.8L269 335" fill="none" stroke="#3a0711" stroke-width="1.2"/><g class="glb-b" style="--k:0"><circle cx="78" cy="338" r="7" fill="#ffd451" opacity=".28"/><circle cx="78" cy="338" r="3.1" fill="#ffe07a"/></g><g class="glb-b" style="--k:1"><circle cx="101" cy="341.9" r="7" fill="#7dff9e" opacity=".28"/><circle cx="101" cy="341.9" r="3.1" fill="#a6ffbd"/></g><g class="glb-b" style="--k:2"><circle cx="124" cy="344.8" r="7" fill="#8fd3ff" opacity=".28"/><circle cx="124" cy="344.8" r="3.1" fill="#b8e4ff"/></g><g class="glb-b" style="--k:3"><circle cx="147" cy="346.4" r="7" fill="#ff8fd0" opacity=".28"/><circle cx="147" cy="346.4" r="3.1" fill="#ffb3df"/></g><g class="glb-b" style="--k:4"><circle cx="170" cy="347" r="7" fill="#ffd451" opacity=".28"/><circle cx="170" cy="347" r="3.1" fill="#ffe07a"/></g><g class="glb-b" style="--k:5"><circle cx="193" cy="346.4" r="7" fill="#7dff9e" opacity=".28"/><circle cx="193" cy="346.4" r="3.1" fill="#a6ffbd"/></g><g class="glb-b" style="--k:6"><circle cx="216" cy="344.8" r="7" fill="#8fd3ff" opacity=".28"/><circle cx="216" cy="344.8" r="3.1" fill="#b8e4ff"/></g><g class="glb-b" style="--k:7"><circle cx="239" cy="341.9" r="7" fill="#ff8fd0" opacity=".28"/><circle cx="239" cy="341.9" r="3.1" fill="#ffb3df"/></g><g class="glb-b" style="--k:8"><circle cx="262" cy="338" r="7" fill="#ffd451" opacity=".28"/><circle cx="262" cy="338" r="3.1" fill="#ffe07a"/></g>
 <path d="M66 286C66 278 76 280 82 277C100 288 118 281 132 288C146 296 158 287 172 291C190 297 204 285 222 288C238 289 248 280 260 277C268 279 275 280 274 287C274 295 262 293 256 296C250 306 242 296 232 299C222 303 214 296 204 300C196 311 186 302 176 302C160 302 154 308 144 302C132 296 124 305 114 299C104 293 98 303 90 297C82 293 66 295 66 286Z" fill="#fff"/><path d="M66 286C66 295 82 293 90 297C98 303 104 293 114 299C124 305 132 296 144 302C154 308 160 302 176 302C186 302 196 311 204 300C214 296 222 303 232 299C242 296 250 306 256 296C262 293 274 295 274 287C268 291 258 289 250 293C240 296 226 292 214 295C202 299 192 296 176 297C160 297 150 299 140 295C126 291 116 296 106 293C94 290 78 292 66 286Z" fill="#c3d0f3"/>
-<rect x="61" y="365" width="218" height="33" rx="5" fill="#3f0610" opacity=".55"/><rect x="61" y="362" width="218" height="33" rx="5" fill="url(#gP)" stroke="#a06c16" stroke-width="1.2"/><rect x="64.5" y="365.5" width="211" height="26" rx="3" fill="none" stroke="#b98325" stroke-width=".7" opacity=".7"/>
-<circle cx="70" cy="378.5" r="1.7" fill="#9a6614"/><circle cx="270" cy="378.5" r="1.7" fill="#9a6614"/>
-<text class="glb-cap" x="170" y="385" text-anchor="middle">ดีใจที่ได้เจอทีมในปีนี้นะคะ</text>
 </svg>
     </button>
+    <p class="gnote" id="gnote"><span>ดีใจที่ได้เจอทีมในปีนี้นะคะ</span></p>
     <div class="row"><button class="close" data-close>ปิด</button></div>
   </section>
 
@@ -1384,6 +1386,7 @@ button{cursor:pointer}
     state.modal = i;
     [0, 1, 2].forEach(n => { $('c' + n).hidden = n !== i; });
     if (i === 0) loadPhoto();
+    veil.classList.toggle('dk', i === 0);
     if (i === 0) openGlobe();
     if (i === 2) renderWish();
     if (i === 1 && mus) { stopMusic(); musHeld = true; showMusic(); }
@@ -1408,6 +1411,7 @@ button{cursor:pointer}
   }
   function openGlobe() {
     globe.classList.remove('dev', 'shk'); void globe.offsetWidth; globe.classList.add('dev');
+    $('gnote').classList.remove('dev'); void $('gnote').offsetWidth; $('gnote').classList.add('dev');
     const sc = Math.min(3, window.devicePixelRatio || 1);
     gs.width = gs.height = 300 * sc; gx.setTransform(sc, 0, 0, sc, 0, 0);
     gfl = Array.from({length: 210}, (_, n) => { const x = 20 + Math.random() * 260; return {x, y: gTop(x) + Math.random() * 200, vx: 0, vy: 0, s: n % 6 ? 2.6 + Math.random() * 3.4 : 7 + Math.random() * 5, ph: Math.random() * 6.28, au: n % 9 === 0}; });
