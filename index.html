@@ -712,28 +712,64 @@ button{cursor:pointer}
     // เมฆบางสีชมพูใกล้ขอบฟ้า
     for (let i = 0; i < 9; i++) puff(W * ((i + Math.random()) / 9), groundY * (.74 + Math.random() * .2), H * (.02 + Math.random() * .022), i % 2 ? '255,160,200' : '190,140,235', .16, 5 + Math.random() * 4);
     // พระจันทร์เต็มดวง
-    const mr = Math.max(17, Math.min(52, Math.min(W, H) * .075)), mx = Math.max(mr * 1.8, W * .15), my = mr * 1.95;
+    const mr = Math.max(18, Math.min(62, Math.min(W, H) * .092)), mx = Math.max(mr * 1.62, W * .15), my = mr * 1.75;
     moon = {x: mx, y: my, r: mr};
     x.globalCompositeOperation = 'lighter';
-    puff(mx, my, mr * 8, '140,150,255', .2); puff(mx, my, mr * 4.2, '255,226,175', .34); puff(mx, my, mr * 1.8, '255,240,205', .5);
+    puff(mx, my, mr * 8, '95,110,255', .2); puff(mx, my, mr * 4.6, '255,150,130', .16); puff(mx, my, mr * 2.7, '255,186,105', .36); puff(mx, my, mr * 1.6, '255,226,170', .75);
+    // วงแสงทรงกลดจางๆ
+    const ho = x.createRadialGradient(mx, my, mr * 1.5, mx, my, mr * 3.4);
+    for (const [o, c] of [[0, '255,170,120,0'], [.25, '255,180,130,.035'], [.42, '255,225,165,.075'], [.56, '190,225,255,.06'], [.75, '150,150,255,.025'], [1, '150,150,255,0']]) ho.addColorStop(o, `rgba(${c})`);
+    x.fillStyle = ho; x.fillRect(mx - mr * 3.5, my - mr * 3.5, mr * 7, mr * 7);
     x.globalCompositeOperation = 'source-over';
-    x.save(); x.beginPath(); x.arc(mx, my, mr, 0, 7); x.clip();
-    let mg = x.createRadialGradient(mx - mr * .3, my - mr * .35, mr * .1, mx, my, mr * 1.05);
-    mg.addColorStop(0, '#fffefa'); mg.addColorStop(.55, '#fff8e4'); mg.addColorStop(.88, '#f7e7be'); mg.addColorStop(1, '#e3c891');
-    x.fillStyle = mg; x.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
-    const mp = (u, v, r, a, sx = 1, rot = 0) => puff(mx + u * mr, my + v * mr, r * mr, '186,166,138', a * .92, sx, rot);
-    for (const q of [[-.36, -.34, .34, .62, 1.2, -.4], [-.08, -.46, .24, .5, 1.3, .2], [.26, -.3, .27, .6, 1.1, .5], [.44, -.02, .24, .5, 1, .9], [-.5, .06, .3, .55, 1, 1.2], [-.3, .3, .26, .42, 1.4, .5], [.12, .02, .2, .32, 1.5, .2], [.62, -.36, .13, .5]]) mp(...q);
-    for (const [u, v, r] of [[.1, .58, .1], [.46, .42, .06], [-.62, -.3, .05], [-.5, .5, .055], [.06, -.78, .045]]) {
-      puff(mx + u * mr, my + v * mr, r * mr * 2.6, '255,255,248', .7); x.fillStyle = 'rgba(190,168,132,.45)'; x.beginPath(); x.arc(mx + u * mr, my + v * mr, r * mr * .75, 0, 7); x.fill();
-    }
-    mg = x.createRadialGradient(mx - mr * .25, my - mr * .25, mr * .6, mx, my, mr); mg.addColorStop(0, 'rgba(150,110,80,0)'); mg.addColorStop(1, 'rgba(150,110,90,.28)');
-    x.fillStyle = mg; x.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
-    x.restore();
-    for (const [u, v, r, sx, a] of [[-.7, .95, .3, 5, .3], [1, .62, .2, 6, .24], [.3, 1.3, .26, 7, .2]]) puff(mx + u * mr, my + v * mr, r * mr, '225,215,255', a, sx);
+    const mc = moonTexture(Math.ceil(mr * 2 * dpr)), mw = mc.width / dpr;
+    x.drawImage(mc, mx - mw / 2, my - mw / 2, mw, mw);
+    // แสงล้นขอบ ให้ดูเรืองออกมา
+    x.globalCompositeOperation = 'lighter';
+    puff(mx, my, mr * 1.5, '255,214,150', .2);
+    x.globalCompositeOperation = 'source-over';
     // แสงอุ่นหลังต้นไม้
     const ty = TT.treeTop + TT.treeH * .55, tg = x.createRadialGradient(W / 2, ty, 0, W / 2, ty, TT.treeH * .8);
     tg.addColorStop(0, 'rgba(255,200,120,.18)'); tg.addColorStop(.5, 'rgba(255,140,130,.06)'); tg.addColorStop(1, 'rgba(255,140,130,0)');
     x.fillStyle = tg; x.fillRect(0, 0, W, H);
+  }
+
+  // ผิวพระจันทร์: ทะเลสีหม่นตามตำแหน่งจริง หลุมอุกกาบาตที่มีเส้นรัศมี และผิวขรุขระละเอียด
+  let moonTex = null;
+  function moonTexture(size) {
+    if (moonTex && moonTex.width === size) return moonTex;
+    const c = document.createElement('canvas'); c.width = c.height = size;
+    const x = c.getContext('2d'), im = x.createImageData(size, size), D = im.data, R = size / 2 - 1;
+    const hash = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
+    const noise2 = (a, b) => { const ia = Math.floor(a), ib = Math.floor(b), fa = a - ia, fb = b - ib, u = fa * fa * (3 - 2 * fa), v = fb * fb * (3 - 2 * fb); return (hash(ia, ib) * (1 - u) + hash(ia + 1, ib) * u) * (1 - v) + (hash(ia, ib + 1) * (1 - u) + hash(ia + 1, ib + 1) * u) * v; };
+    const fbm = (a, b, n) => { let t = 0, w = .5, k = 0; for (let i = 0; i < n; i++) { t += noise2(a, b) * w; k += w; w *= .5; a = a * 2.03 + 7.1; b = b * 2.03 + 3.7; } return t / k; };
+    const step = (e0, e1, v) => { const k = Math.max(0, Math.min(1, (v - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+    // [x, y, รัศมี x, รัศมี y, ความเข้ม]
+    const SEAS = [[-.27, -.47, .33, .27, 1], [.23, -.45, .19, .17, 1], [.4, -.14, .24, .19, 1], [.74, -.29, .09, .12, 1], [.67, .08, .13, .19, .85], [.45, .25, .1, .1, .8], [-.64, -.2, .22, .36, .9], [-.46, .06, .26, .2, .8], [-.55, .4, .12, .12, .95], [-.2, .33, .22, .16, .85], [.03, -.18, .13, .1, .6], [0, -.8, .42, .05, .6]];
+    const RAYS = [[-.14, .67, .055, .62], [-.31, -.15, .045, .26], [-.58, -.12, .03, .17], [.62, -.02, .02, .1], [-.62, -.4, .03, .14]];
+    const PITS = Array.from({length: 46}, (_, i) => { const a = hash(i, 3) * 6.283, d = Math.sqrt(hash(i, 9)) * .9; return [Math.cos(a) * d, Math.sin(a) * d, .012 + hash(i, 5) ** 2.4 * .05]; });
+    for (let py = 0; py < size; py++) for (let px = 0; px < size; px++) {
+      const u = (px + .5 - size / 2) / R, v = (py + .5 - size / 2) / R, r = Math.hypot(u, v);
+      if (r > 1 + 1 / R) continue;
+      const z = Math.sqrt(Math.max(0, 1 - r * r)), q = 1 / (.55 + .45 * z), a = u * q, b = v * q;
+      const wa = u + (fbm(a * 4 + 11, b * 4, 3) - .5) * .24, wb = v + (fbm(a * 4, b * 4 + 23, 3) - .5) * .24;
+      let sea = 0;
+      for (const [sx, sy, rx, ry, k] of SEAS) { const d = Math.hypot((wa - sx) / rx, (wb - sy) / ry); if (d < 1.35) sea = Math.max(sea, k * (1 - step(.62, 1.3, d))); }
+      const rough = fbm(a * 9 + 5, b * 9 + 2, 4) - .5, fine = fbm(a * 26, b * 26 + 9, 2) - .5;
+      let L = 1.02 + rough * .15 + fine * .08 - sea * (.27 + (fbm(a * 6 + 40, b * 6, 3) - .5) * .22);
+      for (const [cx, cy, cr, len] of RAYS) {
+        const dx = u - cx, dy = v - cy, d = Math.hypot(dx, dy); if (d > len) continue;
+        const an = Math.atan2(dy, dx), st = Math.max(0, noise2(an * 4.2 + cx * 50 + 60, 4) - .42) * 1.9;
+        L += (1 - d / len) ** 1.6 * (.05 + st * .24); if (d < cr) L += .1 * (1 - d / cr) - (d < cr * .55 ? .1 : 0);
+      }
+      for (const [cx, cy, cr] of PITS) { const dx = u - cx, dy = v - cy, d = Math.hypot(dx, dy) / cr; if (d < 1.25) L += d < .85 ? (-.09 + .1 * (dx + dy) / cr) : .06 * (1 - Math.abs(d - 1) / .25); }
+      const lit = .86 + .14 * Math.max(0, (-u * .4 - v * .5) + z * .77), limb = 1 - .2 * (1 - z) ** 2.2;
+      L = Math.max(0, L * lit * limb);
+      // เงาอมม่วงกุหลาบ แสงขาวนวล ขอบล่างอุ่นนิดๆ
+      const sh = Math.max(0, Math.min(1, (1 - L) * 2.2)), wm = Math.max(0, (u * .35 + v * .65 + .45)) * .5, o = (py * size + px) * 4;
+      D[o] = L * (266 - sh * 14); D[o + 1] = L * (254 - sh * 34 - wm * 16); D[o + 2] = L * (228 - sh * 10 - wm * 52);
+      D[o + 3] = 255 * Math.max(0, Math.min(1, (1 - r) * R + .5));
+    }
+    x.putImageData(im, 0, 0); return moonTex = c;
   }
 
   function paintAurora() {
@@ -823,6 +859,15 @@ button{cursor:pointer}
     }
     spr.bokeh = ['#ffc65a', '#ff7fbf', '#7fd8ff'].map(col => rad(48, [[0, hexA(col, .8)], [.7, hexA(col, .5)], [.86, hexA(col, .7)], [1, hexA(col, 0)]]));
     spr.flake = rad(16, [[0, 'rgba(255,255,255,1)'], [.45, 'rgba(255,255,255,.6)'], [1, 'rgba(255,255,255,0)']]);
+    // เมฆบางหน้าพระจันทร์
+    {
+      const {c, x} = mk(240, 72, 1);
+      for (const [cx, cy, r, sx, a] of [[120, 40, 15, 6.5, .5], [84, 36, 13, 4, .42], [150, 33, 14, 3.8, .45], [112, 28, 11, 3, .35], [178, 42, 9, 4.5, .35], [58, 43, 8, 5, .3]]) {
+        x.save(); x.translate(cx, cy); x.scale(sx, 1); const gr = x.createRadialGradient(0, 0, 0, 0, 0, r);
+        gr.addColorStop(0, `rgba(176,166,228,${a})`); gr.addColorStop(.5, `rgba(150,140,215,${a * .45})`); gr.addColorStop(1, 'rgba(130,120,205,0)'); x.fillStyle = gr; x.fillRect(-r, -r, r * 2, r * 2); x.restore();
+      }
+      spr.cloud = c;
+    }
     // แสงแฉก 4 แฉก
     {
       const S = 64, {c, x} = mk(S, S); x.translate(S / 2, S / 2);
@@ -1021,6 +1066,17 @@ button{cursor:pointer}
       }
     }
 
+    // แสงจันทร์หายใจเบาๆ และเมฆบางลอยผ่าน
+    {
+      const z = moon.r * 4.6;
+      g.globalAlpha = .13 + .08 * Math.sin(t * .9); g.drawImage(spr.glow['#ffd451'], moon.x - z / 2, moon.y - z / 2, z, z);
+      g.globalCompositeOperation = 'source-over';
+      for (const [n, dy, sc, sp] of [[0, .42, 1, 26], [1, -.3, .72, 37], [2, .86, 1.25, 31]]) {
+        const k = reduce ? .42 + n * .1 : ((t / sp + n * .37) % 1), w = moon.r * 3.6 * sc, h = w * .3;
+        g.globalAlpha = Math.sin(Math.PI * k) * .8; g.drawImage(spr.cloud, moon.x - moon.r * 4.2 + moon.r * 8.4 * k - w / 2, moon.y + moon.r * dy - h / 2, w, h);
+      }
+      g.globalCompositeOperation = 'lighter';
+    }
     // พระจันทร์เรืองแสงตอนแตะ (ใบ้เบาๆ ว่ามีอะไรซ่อนอยู่)
     if (moonGlow > 0) {
       const z = moon.r * (3.4 + 3 * moonGlow);
